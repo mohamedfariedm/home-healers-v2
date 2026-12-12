@@ -1,0 +1,19 @@
+# Production build: compile once, run `next start` (the old config ran `yarn dev` in production).
+[phases.setup]
+nixPkgs = ["nodejs_22"]
+
+[phases.install]
+cmds = ["npm ci"]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[start]
+cmd = "npm run start -- -p ${PORT:-3000} -H 0.0.0.0"
+
+[healthcheck]
+path = "/api/health"
+port = 3000
+interval = 30
+timeout = 15
+retries = 10

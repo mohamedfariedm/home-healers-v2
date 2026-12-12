@@ -1,0 +1,72 @@
+{
+  "footer": {
+    "home": "الرئيسية",
+    "products": "المنتجات",
+    "about": "من نحن",
+    "contact": "تواصل معنا",
+    "blogs": "المدونات",
+    "expo": "معرض Expo",
+    "faq": "الأسئلة الشائعة",
+    "email_placeholder": "بريدك الإلكتروني",
+    "rights_reserved": "جميع الحقوق محفوظة لدى"
+  },
+  "home": "الرئيسية",
+  "about": "عن هوم هيليرز",
+  "servic": "خدماتنا",
+  "specialties": "تخصصاتنا",
+  "offers": "العروض",
+  "products": "منتجاتنا الطبية",
+  "blogs": "المدونة",
+  "contact": "تواصل معنا",
+  "expo": "المعرض",
+  "book_consultation": "احجز جلستك",
+  "book_session": "احجز جلستك",
+  "language": "اللغة",
+  "cta": {
+    "book_consultation": "احجز جلستك",
+    "doctor_registration": "تسجيل الأطباء"
+  },
+  "a11y": {
+    "open_menu": "فتح القائمة",
+    "close_menu": "إغلاق القائمة"
+  },
+  "breadcrumb": {
+    "about": "عن هوم هيليرز",
+    "services": "خدماتنا"
+  },
+  "services": {
+    "hero": {
+      "title": "خدماتنا",
+      "breadcrumb": "خدماتنا",
+      "home": "الرئيسية"
+    }
+  },
+  "categories": {
+    "hero": {
+      "title": "تخصصاتنا",
+      "breadcrumb": "التخصصات",
+      "home": "الرئيسية"
+    }
+  },
+  "booking": {
+    "hero": {
+      "title": "احجز جلستك",
+      "breadcrumb": "احجز جلستك",
+      "home": "الرئيسية"
+    },
+    "steps": {
+      "step1": "الخطوة الأولى",
+      "step1Desc": "(اختيار التخصص)",
+      "step2": "الخطوة الثانية",
+      "step2Desc": "(اختيار الطبيب)",
+      "step3": "الخطوة الثالثة",
+      "step3Desc": "(الموقع والوقت)",
+      "step4": "الخطوة الرابعة",
+      "step4Desc": "(بيانات المريض)",
+      "step5": "الخطوة الخامسة",
+      "step5Desc": "(الدفع)",
+      "step6": "التأكيد",
+      "step6Desc": "(تأكيد الحجز)"
+    }
+  }
+}
