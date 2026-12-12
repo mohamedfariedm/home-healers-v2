@@ -22,7 +22,7 @@ function DownloadApp({ section, locale }: { section: any; locale: string }) {
         {/* Left side with app image - becomes top on mobile */}
         <div className="relative w-full lg:w-1/2">
           {/* First Image (coming from left to right) */}
-          <div className="absolute top-0 left-0 z-10 h-full w-full reveal">
+          <div className="absolute top-0 left-0 z-10 h-full w-full reveal-x">
             <img
               src="/assets/images/homehellers/Elements1.svg"
               alt=""
@@ -35,7 +35,7 @@ function DownloadApp({ section, locale }: { section: any; locale: string }) {
           </div>
 
           {/* Second Image (coming from bottom to top) */}
-          <div className="relative z-20 mx-auto px-4 py-6 lg:mx-0 lg:p-0 reveal">
+          <div className="relative z-20 mx-auto px-4 py-6 lg:mx-0 lg:p-0 reveal-y">
             <img
               src="/assets/images/homehellers/landing_page_01.webp"
               alt="App screenshot"

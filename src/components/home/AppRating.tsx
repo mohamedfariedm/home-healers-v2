@@ -22,7 +22,7 @@ const AppRating= ({locale}: {locale: string}) => {
           </span>
           <div className="flex gap-1 items-center reveal">
 {[...Array(5)].map((_, i) => (
-  <div key={i}>
+  <div key={i} className="motion-safe:animate-[star-pulse_2s_ease-in-out_infinite]" style={{ animationDelay: `${i * 0.2}s` }}>
     <Star className="w-5 h-5 text-yellow-400 fill-yellow-400" />
   </div>
 ))}

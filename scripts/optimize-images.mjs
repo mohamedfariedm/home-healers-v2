@@ -21,12 +21,9 @@ for (const file of walk(ROOT)) {
     const text = fs.readFileSync(file, "utf8");
     const m = text.match(/data:image\/(png|jpe?g|webp);base64,([A-Za-z0-9+/=\s]+)/);
     if (m) {
-      const buf = Buffer.from(m[2].replace(/\s/g, ""), "base64");
-      const w = Number(text.match(/<svg[^>]*\swidth="(\d+)/)?.[1] ?? 0);
-      let img = sharp(buf);
-      const meta = await img.metadata();
-      const target = w ? Math.min(meta.width ?? w * 2, w * 2) : Math.min(meta.width ?? 1600, 1600);
-      img = img.resize({ width: target, withoutEnlargement: true });
+      // Rasterize the SVG AS RENDERED (honours its viewBox, crop and transform); never extract the raw bitmap.
+      const w = Number(text.match(/<svg[^>]*\swidth="(\d+)/)?.[1] ?? 800);
+      let img = sharp(Buffer.from(text), { density: 144 }).resize({ width: Math.min(w * 2, 1600) });
       const out = file.replace(/\.svg$/i, ".webp");
       await img.webp({ quality: 80, effort: 5 }).toFile(out);
       converted.set(rel(file), rel(out));
