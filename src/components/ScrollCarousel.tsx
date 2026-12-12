@@ -37,12 +37,21 @@ export default function ScrollCarousel({
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const paused = useRef(false);
+  const visible = useRef(false);
 
   const slideEls = () => Array.from(ref.current?.children ?? []) as HTMLElement[];
 
   const goTo = useCallback((i: number) => {
-    // scrollIntoView is direction-agnostic (works for RTL negative scrollLeft)
-    slideEls()[i]?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    // Scroll ONLY the carousel track. (scrollIntoView would also scroll the page, which made autoplay
+    // drag the whole window.) A pixel delta from the slide to the track edge works in LTR and RTL.
+    const root = ref.current;
+    const el = slideEls()[i];
+    if (!root || !el) return;
+    const rtl = getComputedStyle(root).direction === "rtl";
+    const r = root.getBoundingClientRect();
+    const e = el.getBoundingClientRect();
+    const delta = rtl ? e.right - r.right : e.left - r.left;
+    root.scrollTo({ left: root.scrollLeft + delta, behavior: "smooth" });
   }, []);
 
   useEffect(() => {
@@ -69,10 +78,18 @@ export default function ScrollCarousel({
   }, []);
 
   useEffect(() => {
+    const root = ref.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => { visible.current = entry.isIntersecting; }, { threshold: 0.25 });
+    io.observe(root);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!autoplayMs || slides.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
-      if (paused.current || document.hidden) return;
+      if (paused.current || document.hidden || !visible.current) return;
       const root = ref.current;
       if (!root) return;
       const atEnd = Math.abs(root.scrollLeft) + root.clientWidth >= root.scrollWidth - 4;
