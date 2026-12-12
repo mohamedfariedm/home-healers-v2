@@ -3,6 +3,7 @@
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { pageTrack } from "@/lib/scroll";
 
 /**
  * Lightweight CSS scroll-snap carousel (replaces Swiper: ~35 kB less JS).
@@ -98,7 +99,7 @@ export default function ScrollCarousel({
     return () => window.clearInterval(id);
   }, [autoplayMs, active, slides.length, goTo]);
 
-  const scrollByPage = (dir: -1 | 1) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.9, behavior: "smooth" });
+  const scrollByPage = (dir: -1 | 1) => pageTrack(ref.current, dir);
 
   return (
     <>

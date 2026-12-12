@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ShowMore } from "../Animations/ShowMore";
+import { ShowMore } from "@/components/ShowMore";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { getLocalizedImageUrl } from "@/lib/image-url";

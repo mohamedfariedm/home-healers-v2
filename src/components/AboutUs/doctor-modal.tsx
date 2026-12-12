@@ -1,4 +1,5 @@
 "use client";
+import Portal from "@/components/Portal";
 
 import React from "react";
 import {
@@ -94,8 +95,8 @@ const DoctorModal: React.FC<DoctorModalProps> = ({
   return (
     <>
       {isOpen && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[1500] p-4 reveal" onClick={onClose}>
-          <div className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl reveal" onClick={(e) => e.stopPropagation()}>
+        <Portal><div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[1500] p-4" onClick={onClose}>
+          <div className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
             {/* Header */}
             <div className="relative bg-gradient-to-r from-[#62a0f6] to-[#4f8ae8] p-4 text-white sm:p-6">
               <button
@@ -300,7 +301,7 @@ const DoctorModal: React.FC<DoctorModalProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </div></Portal>
       )}
     </>
   );

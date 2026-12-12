@@ -1,4 +1,5 @@
 "use client";
+import Portal from "@/components/Portal";
 
 import React, { useMemo, useState } from "react";
 import {
@@ -310,8 +311,8 @@ export default function BlogRelatedSection({
       {/* Share Popup */}
       
         {isPopupOpen && (
-          <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 reveal" onClick={() => setIsPopupOpen(false)}>
-            <div className={`mx-4 w-full max-w-md rounded-2xl border border-[#d0d5dd] bg-gradient-to-br from-white to-[#f0f6ff] p-5 shadow-xl sm:p-8 reveal`} onClick={(e) => e.stopPropagation()} dir={isRTL ? "rtl" : "ltr"} lang={lang}>
+          <Portal><div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50" onClick={() => setIsPopupOpen(false)}>
+            <div className={`mx-4 w-full max-w-md rounded-2xl border border-[#d0d5dd] bg-gradient-to-br from-white to-[#f0f6ff] p-5 shadow-xl sm:p-8`} onClick={(e) => e.stopPropagation()} dir={isRTL ? "rtl" : "ltr"} lang={lang}>
               <h3
                 className={`text-start text-2xl font-semibold text-[#1e1e1e] mb-6`}
               >
@@ -349,7 +350,7 @@ export default function BlogRelatedSection({
                 {t.close}
               </button>
             </div>
-          </div>
+          </div></Portal>
         )}
       
     </div>

@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { toSecureMediaUrl } from "@/lib/image-url";
+import { pageTrack } from "@/lib/scroll";
 
 interface PartnerLogoProps {
   image: string;
@@ -49,7 +50,7 @@ const PartnersSection = ({ data, locale }: { data: any; locale: string }) => {
       .filter(Boolean) || [];
 
   const scroller = useRef<HTMLDivElement>(null);
-  const page = (dir: -1 | 1) => scroller.current?.scrollBy({ left: dir * scroller.current.clientWidth * 0.9, behavior: "smooth" });
+  const page = (dir: -1 | 1) => pageTrack(scroller.current, dir);
 
   return (
     <div className="mx-auto mb-12 mt-12 flex w-full max-w-screen-xl flex-col items-center gap-8 overflow-x-hidden px-4 sm:mb-16 sm:mt-16 sm:gap-10 lg:mb-24 lg:mt-24 lg:gap-14">
